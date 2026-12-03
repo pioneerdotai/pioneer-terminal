@@ -96,8 +96,9 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          mv pioneer "terminal-${APP_VERSION}"
-          tar -czf "pioneer-terminal-${APP_VERSION}.tar.gz" "terminal-${APP_VERSION}"
+          archive="pioneer-terminal-${APP_VERSION}.tar.gz"
+          tar -czf "$archive" -C pioneer "terminal-${APP_VERSION}"
+          tar -xOzf "$archive" "terminal-${APP_VERSION}/app.json" > /dev/null
           sha256sum "pioneer-terminal-${APP_VERSION}.tar.gz" > "pioneer-terminal-${APP_VERSION}.tar.gz.sha256"
       - uses: actions/upload-artifact@v4
         with:

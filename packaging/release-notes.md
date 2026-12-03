@@ -1,7 +1,7 @@
-Terminal 0.2.0 for Pioneer Gateway.
+Terminal 0.4.0 for Pioneer Gateway.
 
-Download **pioneer-terminal-0.2.0.tar.gz** and its adjacent `.sha256` file.
-Extract the archive and install the `terminal-0.2.0` directory, or use the
+Download **pioneer-terminal-0.4.0.tar.gz** and its adjacent `.sha256` file.
+Extract the archive and install the `terminal-0.4.0` directory, or use the
 packaged archive with Gateway's App installer. GitHub's automatic source archives
 are not installable App packages.
 

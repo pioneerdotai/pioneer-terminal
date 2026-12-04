@@ -46,11 +46,11 @@ def tree_digest(root):
 
 def verify(directory):
     root = directory.resolve()
-    for line in (root / "SHA256SUMS").read_text().splitlines():
+    for line in Path(f"{root}.SHA256SUMS").read_text().splitlines():
         expected, name = line.split("  ", 1)
         require(digest(local_path(root, name)) == expected, f"Package checksum mismatch: {name}")
     manifest = json.loads((root / "app.json").read_text())
-    proposal = json.loads((root / "build-info.json").read_text())
+    proposal = json.loads(Path(f"{root}.build-info.json").read_text())
     architectures = set(manifest["runtime"]["artifacts"])
     require(bool(architectures) and architectures <= {"linux/amd64", "linux/arm64"}, "Invalid architecture set")
     require(architectures == set(proposal["artifacts"]), "Manifest/provenance architecture mismatch")
@@ -61,7 +61,7 @@ def verify(directory):
         target, machine, node_arch = {"linux/amd64": ("linux-x64", 62, "x64"), "linux/arm64": ("linux-arm64", 183, "arm64")}[architecture]
         payload = local_path(root, member["path"])
         require(tree_digest(payload) == member["sha256"] == artifact["sha256"], f"Payload tree mismatch: {architecture}")
-        records = json.loads((root / f"{target}.files.json").read_text())
+        records = json.loads(Path(f"{root}.{target}.files.json").read_text())
         entries = {entry["path"]: entry for entry in records}
         require(len(entries) == len(records), "Duplicate index entries")
         found, total, native = set(), 0, 0

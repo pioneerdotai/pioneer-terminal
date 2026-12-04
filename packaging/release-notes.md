@@ -1,7 +1,9 @@
-Terminal 0.4.0 for Pioneer Gateway.
+Terminal 0.5.0 for Pioneer Gateway includes two verified runtime payloads, the
+manifest, artwork and launcher. Assembly keeps the verification reports beside
+the application directory.
 
-Download **pioneer-terminal-0.4.0.tar.gz** and its adjacent `.sha256` file.
-Extract the archive and install the `terminal-0.4.0` directory, or use the
+Download **pioneer-terminal-0.5.0.tar.gz** and its adjacent `.sha256` file.
+Extract the archive and install the `terminal-0.5.0` directory, or use the
 packaged archive with Gateway's App installer. GitHub's automatic source archives
 are not installable App packages.
 

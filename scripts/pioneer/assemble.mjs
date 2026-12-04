@@ -84,14 +84,14 @@ for (const build of builds) {
   };
   // Keep build provenance outside the execution payload.
   for (const name of ["files", "dependency-trace", "packaging-stats"]) {
-    await cp(join(build.directory, `${name}.json`), join(output, `${build.target}.${name}.json`));
+    await cp(join(build.directory, `${name}.json`), `${output}.${build.target}.${name}.json`);
   }
 }
 info.app.runtime.artifacts = Object.fromEntries(
   Object.keys(artifacts).map((architecture) => [architecture, info.app.runtime.artifacts[architecture]]),
 );
 await writeJson(join(output, "app.json"), info.app);
-await writeJson(join(output, "build-info.json"), {
+await writeJson(`${output}.build-info.json`, {
   slug: info.app.slug,
   version: info.app.version,
   environment: info.app.runtime.environment,
@@ -101,5 +101,5 @@ await writeJson(join(output, "build-info.json"), {
 const sums = (await fileIndex(output))
   .map((file) => `${file.sha256}  ${file.path}`)
   .join("\n");
-await writeFile(join(output, "SHA256SUMS"), `${sums}\n`);
+await writeFile(`${output}.SHA256SUMS`, `${sums}\n`);
 console.log(`Assembled application package: ${output}`);

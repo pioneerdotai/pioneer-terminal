@@ -22,7 +22,7 @@ files and unsafe paths and checks each file before producing ready directories.
 **No nested runtime archive remains in the installable App package.**
 
 ```text
-terminal-0.1.0/
+terminal-0.6.0/
   app.json
   assets/logo.png
   runtime/start.cjs
@@ -37,12 +37,15 @@ terminal-0.1.0/
       node_modules/
     linux-arm64/
       # Same layout, with the matching native dependency closure.
-  build-info.json
-  linux-x64.files.json
-  linux-arm64.files.json
-  # Dependency traces and packaging statistics for each target.
-  SHA256SUMS
+terminal-0.6.0.build-info.json
+terminal-0.6.0.linux-x64.files.json
+terminal-0.6.0.linux-arm64.files.json
+terminal-0.6.0.SHA256SUMS
 ```
+
+Assembly writes the verification reports, dependency traces and packaging
+statistics alongside the application directory.
+The release workflow archives only the application directory.
 
 The source manifest declares `linux/amd64` and `linux/arm64` directory members.
 Its all-zero SHA-256 fields are build-template placeholders: **the checkout cannot

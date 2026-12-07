@@ -11,7 +11,7 @@ type StateSnapshot = {
 export async function readState(): Promise<StateSnapshot> {
   const app = await getAppClient();
   const response = await fetch(app.url("state"), {
-    credentials: "omit",
+    credentials: "same-origin",
     cache: "no-store",
   });
   if (!response.ok) throw new Error("Cannot load Terminal state");
@@ -32,7 +32,7 @@ export async function writeState(
   const app = await getAppClient();
   const response = await fetch(app.url("state"), {
     method: "POST",
-    credentials: "omit",
+    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ execution, changes: Object.fromEntries(changes) }),
   });

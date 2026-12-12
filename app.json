@@ -1,6 +1,6 @@
 {
   "name": "Terminal",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "slug": "terminal",
   "license": "MIT",
   "shortDescription": "Multiple shell sessions in one window.",
@@ -9,12 +9,12 @@
     "development"
   ],
   "icon": {
-    "light": "./assets/icon-light.png",
-    "dark": "./assets/icon-dark.png"
+    "light": "./assets/terminal-light-icon.png",
+    "dark": "./assets/terminal-dark-icon.png"
   },
   "composerIcon": {
-    "light": "./assets/icon-light.png",
-    "dark": "./assets/icon-dark.png"
+    "light": "./assets/terminal-composer-light-icon.png",
+    "dark": "./assets/terminal-composer-dark-icon.png"
   },
   "developer": {
     "name": "Pioneer",

@@ -1,20 +1,20 @@
 {
   "name": "Terminal",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "slug": "terminal",
   "license": "MIT",
-  "shortDescription": "A terminal with tabs, split panes, and searchable output.",
-  "longDescription": "Run your usual shell and command-line tools in Pioneer. Open separate tabs for different projects, or split the terminal horizontally or vertically to see several sessions at once. Keep a server running in one pane while you work in another. Search through output when you need to find an error or check an earlier result.",
+  "shortDescription": "Multiple shell sessions in one window.",
+  "longDescription": "Each session runs in its own tab and keeps running in the background. You can arrange sessions side by side or focus on a single one without losing your layout.",
   "categories": [
     "development"
   ],
   "icon": {
-    "light": "./assets/logo-light.png",
-    "dark": "./assets/logo-dark.png"
+    "light": "./assets/icon-light.png",
+    "dark": "./assets/icon-dark.png"
   },
   "composerIcon": {
-    "light": "./assets/composer-logo-light.png",
-    "dark": "./assets/composer-logo-dark.png"
+    "light": "./assets/icon-light.png",
+    "dark": "./assets/icon-dark.png"
   },
   "developer": {
     "name": "Pioneer",

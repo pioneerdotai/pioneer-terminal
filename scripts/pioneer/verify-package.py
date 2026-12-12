@@ -25,6 +25,26 @@ def digest(file):
         return hashlib.file_digest(data, "sha256").hexdigest()
 
 
+def verify_artwork(root, manifest):
+    images = (manifest.get("icon"), manifest.get("composerIcon"),
+              manifest.get("developer", {}).get("logo"))
+    paths = {image[theme] for image in images if image for theme in ("light", "dark")}
+    for name in sorted(paths):
+        path = local_path(root, name)
+        require(path.is_file(), f"Missing artwork: {name}")
+        size = path.stat().st_size
+        require(0 < size <= 256 * 1024, f"{name}: {size} bytes, expected 1 to 262144 bytes")
+        # Terminal ships PNGs. The first two fields of IHDR are big-endian dimensions.
+        with path.open("rb") as stream:
+            header = stream.read(24)
+        require(len(header) == 24 and header.startswith(b"\x89PNG\r\n\x1a\n")
+                and header[12:16] == b"IHDR",
+                f"{name}: invalid PNG header")
+        width, height = struct.unpack_from(">II", header, 16)
+        require(1 <= width <= 1024 and 1 <= height <= 1024,
+                f"{name}: {width}x{height} px, Registry allows 1 to 1024 px per side")
+
+
 def tree_digest(root):
     members = [("", root)] + [(p.relative_to(root).as_posix(), p) for p in root.rglob("*")]
     result = hashlib.sha256(b"pioneer-plugin-tree-v1\0")
@@ -50,6 +70,7 @@ def verify(directory):
         expected, name = line.split("  ", 1)
         require(digest(local_path(root, name)) == expected, f"Package checksum mismatch: {name}")
     manifest = json.loads((root / "app.json").read_text())
+    verify_artwork(root, manifest)
     proposal = json.loads(Path(f"{root}.build-info.json").read_text())
     architectures = set(manifest["runtime"]["artifacts"])
     require(bool(architectures) and architectures <= {"linux/amd64", "linux/arm64"}, "Invalid architecture set")
